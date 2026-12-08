@@ -1,0 +1,107 @@
+
+# =================================
+# FRONTEND - ANGULAR
+# =================================
+
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/bazel-out/
+frontend/node_modules/
+frontend/.angular/cache/
+frontend/.sass-cache/
+frontend/coverage/
+frontend/typings/
+frontend/__screenshots__/
+
+# =================================
+# BACKEND
+# =================================
+
+backend/dist/
+backend/build/
+backend/node_modules/
+backend/coverage/
+backend/.nyc_output/
+backend/.temp/
+backend/.tmp/
+
+# =================================
+# TYPESCRIPT
+# =================================
+
+*.tsbuildinfo
+
+# =================================
+# LOGS
+# =================================
+
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# =================================
+# ENVIRONMENT FILES
+# =================================
+
+.env
+.env.*
+!.env.example
+
+# =================================
+# IDEs AND EDITORS
+# =================================
+
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+
+# =================================
+# TEMPORARY AND RUNTIME FILES
+# =================================
+
+*.pid
+*.pid.lock
+*.seed
+pids/
+.temp/
+.tmp/
+connect.lock
+# IntelliJ
+.idea/
+*.iml
+# =================================
+# TESTING
+# =================================
+
+coverage/
+.nyc_output/
+
+# =================================
+# SYSTEM FILES
+# =================================
+
+.DS_Store
+Thumbs.db
+*.sublime-workspace
+
+# =================================
+# DIAGNOSTIC REPORTS
+# =================================
+
+report.*.*.*.*.json
