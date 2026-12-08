@@ -1,0 +1,24 @@
+.grayBox {
+  border: 2px solid gray;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 8px;
+
+
+  background-color: rgb(154 39 97 / 0.51);
+}
+.todoButton{
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid gray;
+  margin: 10px;
+  border: 2px;
+}
+.redButton{
+  background-color: red;
+
+}
+.orangeButton{
+  background-color: orange;
+
+}

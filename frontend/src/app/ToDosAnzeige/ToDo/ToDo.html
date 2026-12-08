@@ -1,0 +1,12 @@
+<div class="grayBox">
+<article>
+  <p>{{todo.id}}</p>
+  <h3>{{ todo.title }}</h3>
+  <p>{{ todo.description }}</p>
+  <p>{{ todo.done ? 'Erledigt' : 'Offen' }}</p>
+  <input type="checkbox" [checked]="todo.done" (change)="onDoneChange($event)">
+  <button class="todoButton redButton" (click)="todo.id && deleteToDo(todo)">Delete</button>
+  <button class="todoButton orangeButton" (click)="updateTodo(todo)">Edit</button>
+
+</article>
+</div>

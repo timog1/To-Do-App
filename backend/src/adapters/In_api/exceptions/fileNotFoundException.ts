@@ -1,0 +1,14 @@
+export class fileNotFoundException extends Error {
+    isPublic = true;
+    statusCode ;
+    code;
+    constructor(message: string, statusCode = 500, code = "INTERNAL_ERROR") {
+        super(message);
+
+        this.name = this.constructor.name;
+        this.statusCode = statusCode;
+        this.code = code;
+
+        Error.captureStackTrace?.(this, this.constructor);
+    }
+}
