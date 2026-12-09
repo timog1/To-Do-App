@@ -1,11 +1,23 @@
 <div class="grayBox">
 <article>
-  <h3>{{ todo.title }}</h3>
-  <p>{{ todo.description }}</p>
+  <form [formGroup]="editToDo" >
+  <input
+    type="text"
+    id="title"
+    formControlName="title"
+  >
+  <input
+    type="text"
+    id="text"
+    formControlName="text"
+  >
+  </form>
+
+
   <p>{{ todo.done ? 'Erledigt' : 'Offen' }}</p>
   <input type="checkbox" [checked]="todo.done" (change)="onDoneChange($event)">
   <button class="todoButton redButton" (click)="todo.id && deleteToDo(todo)">Delete</button>
-  <button class="todoButton orangeButton" (click)="updateTodo(todo)">Edit</button>
+  <button class="todoButton orangeButton" (click)="changeInEdit()">{{ inEdit ? "Save" : "Edit"}}</button>
 
 </article>
 </div>

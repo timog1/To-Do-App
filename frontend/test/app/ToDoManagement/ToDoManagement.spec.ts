@@ -34,14 +34,14 @@ describe('ToDoManagement', () => {
     const fixture = TestBed.createComponent(ToDoManagement);
     fixture.autoDetectChanges();
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('app-todo h3')?.textContent).toContain('Before update');
+    expect((fixture.nativeElement.querySelector('app-todo input#title') as HTMLInputElement).value).toBe('Before update');
 
     fixture.componentInstance.updateTodo({id: 1, title: 'After update', done: true});
     refreshedTodos.next([{id: 1, title: 'After update', done: true}]);
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.querySelector('app-todo h3')?.textContent).toContain('After update');
-    expect(fixture.nativeElement.querySelector('app-todo article p:nth-of-type(2)')?.textContent).toContain('Erledigt');
+    expect((fixture.nativeElement.querySelector('app-todo input#title') as HTMLInputElement).value).toBe('After update');
+    expect(fixture.nativeElement.querySelector('app-todo article p')?.textContent).toContain('Erledigt');
   });
 
   it('reloads todos after create, update, and delete', async () => {
