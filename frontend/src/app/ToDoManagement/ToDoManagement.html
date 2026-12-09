@@ -1,0 +1,8 @@
+<main class="todo-management">
+  <app-createToDo (createTodo)="createTodo($event)"></app-createToDo>
+  <app-todos
+    [todos]="todos()"
+    (updateTodo)="updateTodo($event)"
+    (deleteTodo)="deleteTodo($event)">
+  </app-todos>
+</main>

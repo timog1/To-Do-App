@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { Todo } from '../../todos/models/todo.model';
-import { ToDo } from './ToDo';
+import { Todo } from '../../../../src/app/todos/models/todo.model';
+import { ToDo } from '../../../../src/app/ToDoManagement/ToDosAnzeige/ToDo/ToDo';
 
 describe('ToDo', () => {
   it('calls updateTodo with the updated todo when the done checkbox changes', async () => {

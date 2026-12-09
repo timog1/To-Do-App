@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { UpdateTodoRequest } from './models/update-todo.request';
-import { TodosService } from './todos.service';
+import { UpdateTodoRequest } from '../../../src/app/todos/models/update-todo.request';
+import { TodosService } from '../../../src/app/todos/todos.service';
 
 describe('TodosService', () => {
   let service: TodosService;

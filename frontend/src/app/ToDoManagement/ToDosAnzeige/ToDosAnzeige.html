@@ -1,4 +1,4 @@
-@for (toDo of (toDos$ | async) ?? []; track toDo.id) {
+@for (toDo of todos; track toDo.id) {
   <app-todo [todo]="toDo" [updateTodo]="updateToDo" [deleteToDo]="deleteToDo"></app-todo>
 }
-<p>Hello</p>
+

@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {Todo} from '../../todos/models/todo.model';
+import {Todo} from '../../../todos/models/todo.model';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 @Component({
