@@ -1,7 +1,7 @@
 import {PLATFORM_ID} from '@angular/core';
 import {By} from '@angular/platform-browser';
 import {TestBed} from '@angular/core/testing';
-import {of, Subject} from 'rxjs';
+import {of, Subject, throwError} from 'rxjs';
 import {CreateToDo} from '../../../src/app/ToDoManagement/CreateToDo/CreateToDo';
 import {ToDoManagement} from '../../../src/app/ToDoManagement/ToDoManagement';
 import {CreateTodoRequest} from '../../../src/app/todos/models/create-todo.request';
@@ -10,6 +10,56 @@ import {UpdateTodoRequest} from '../../../src/app/todos/models/update-todo.reque
 import {TodosFacade} from '../../../src/app/todos/todos-facade.service';
 
 describe('ToDoManagement', () => {
+  it('displays the backend error message when creating a todo fails', async () => {
+    const todosFacade = {
+      getToDos: () => of([]),
+      postToDos: () => throwError(() => ({error: {message: 'Create failed on backend'}})),
+      putToDo: () => of(undefined),
+      deleteToDo: () => of(undefined),
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [ToDoManagement],
+      providers: [
+        {provide: TodosFacade, useValue: todosFacade},
+        {provide: PLATFORM_ID, useValue: 'browser'}
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ToDoManagement);
+    fixture.detectChanges();
+    fixture.componentInstance.createTodo({title: 'Example', description: 'Details'});
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-createToDo [role="alert"]')?.textContent).toContain('Create failed on backend');
+    expect(fixture.nativeElement.querySelector('app-todos [role="alert"]')).toBeNull();
+  });
+
+  it('displays the backend error message for todo list actions', async () => {
+    const todosFacade = {
+      getToDos: () => of([{id: 1, title: 'Example'}]),
+      postToDos: () => of({id: 2, title: 'Unused'}),
+      putToDo: () => throwError(() => ({error: {message: 'Update failed on backend'}})),
+      deleteToDo: () => of(undefined),
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [ToDoManagement],
+      providers: [
+        {provide: TodosFacade, useValue: todosFacade},
+        {provide: PLATFORM_ID, useValue: 'browser'}
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ToDoManagement);
+    fixture.detectChanges();
+    fixture.componentInstance.updateTodo({id: 1, title: 'Example'});
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-todos [role="alert"]')?.textContent).toContain('Update failed on backend');
+    expect(fixture.nativeElement.querySelector('app-createToDo [role="alert"]')).toBeNull();
+  });
+
   it('rerenders the list when refreshed todos arrive asynchronously', async () => {
     const refreshedTodos = new Subject<Todo[]>();
     let getTodosCalls = 0;

@@ -1,16 +1,18 @@
 <div class="grayBox">
 <article>
   <form [formGroup]="editToDo" >
-  <input
+  <input class="TextInput TitleInput"
     type="text"
     id="title"
     formControlName="title"
   >
-  <input
-    type="text"
+  <textarea
+    class="TextInput DescriptionInput"
     id="text"
     formControlName="text"
-  >
+    rows="10"
+    maxlength="500"
+  ></textarea>
   </form>
 
 

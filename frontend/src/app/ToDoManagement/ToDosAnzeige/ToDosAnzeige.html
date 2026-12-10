@@ -1,3 +1,4 @@
+<app-error-message [errorMessage]="errorMessage"></app-error-message>
 @for (toDo of todos; track toDo.id) {
   <app-todo [todo]="toDo" [updateTodo]="updateToDo" [deleteToDo]="deleteToDo"></app-todo>
 }

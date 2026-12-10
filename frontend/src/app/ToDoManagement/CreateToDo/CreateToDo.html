@@ -1,8 +1,11 @@
+<div class="createToDoDiv">
 <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
-  <input id="title" type="text" formControlName="title">
-  <input id="text" type="text" formControlName="text">
+  <input class="TextInput" id="title" type="text" formControlName="title">
+  <input class="TextInput" id="text" type="text" formControlName="text">
 
 
-  <button type="submit">Submit</button>
+  <button type="submit">Create Todo</button>
 
 </form>
+<app-error-message [errorMessage]="errorMessage"></app-error-message>
+</div>

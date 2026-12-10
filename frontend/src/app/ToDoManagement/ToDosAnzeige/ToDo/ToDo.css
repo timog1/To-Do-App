@@ -22,3 +22,19 @@
   background-color: orange;
 
 }
+.TextInput{
+  display: block;
+  margin-bottom: 10px;
+}
+.DescriptionInput{
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 12em;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.TitleInput{
+  font-size: 26px;
+}
+
